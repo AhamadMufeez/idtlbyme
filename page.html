@@ -1,0 +1,1048 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Report an Incident | IDTL</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --surface-hover: #334155;
+      --text: #f1f5f9;
+      --text-muted: #94a3b8;
+      --accent: #22c55e;
+      --accent-hover: #16a34a;
+      --danger: #ef4444;
+      --danger-hover: #dc2626;
+      --lang-bg: #7c3aed;
+      --lang-bg-hover: #6d28d9;
+      --border: #334155;
+      --radius: 12px;
+      --shadow: 0 10px 30px -10px rgba(0,0,0,0.5);
+      --transition: 0.25s ease;
+      --max-width: 720px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      * { animation: none !important; transition: none !important; }
+    }
+
+    body {
+      font-family: 'Poppins', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(15, 23, 42, 0.8);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .header-inner {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 1rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-weight: 800;
+      font-size: 1.25rem;
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    .logo .mark {
+      width: 32px;
+      height: 32px;
+      background: var(--accent);
+      border-radius: 8px;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 0.9rem;
+      color: #fff;
+    }
+
+    nav a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.95rem;
+      padding: 0.5rem 0.9rem;
+      border-radius: 8px;
+      transition: var(--transition);
+    }
+
+    nav a:hover, nav a:focus-visible {
+      color: var(--text);
+      background: var(--surface-hover);
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .lang-toggle {
+      background: var(--lang-bg);
+      color: #fff;
+      border: none;
+      padding: 0.55rem 1rem;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .lang-toggle:hover, .lang-toggle:focus-visible {
+      background: var(--lang-bg-hover);
+      outline: 2px solid rgba(255,255,255,0.6);
+      outline-offset: 2px;
+    }
+
+    /* Main */
+    main {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 2.5rem 1.5rem 4rem;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+
+    .reveal.revealed {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .reveal { opacity: 1; transform: none; transition: none; }
+    }
+
+    .badge-lang {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--accent);
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+      display: block;
+    }
+
+    .section-title {
+      font-size: 1.75rem;
+      font-weight: 800;
+      margin: 0 0 0.5rem;
+      letter-spacing: -0.02em;
+    }
+
+    .section-sub {
+      color: var(--text-muted);
+      font-size: 1rem;
+      margin-bottom: 2rem;
+    }
+
+    /* Form */
+    form {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 2rem;
+      box-shadow: var(--shadow);
+    }
+
+    @media (max-width: 480px) {
+      form { padding: 1.5rem; }
+    }
+
+    .form-group {
+      margin-bottom: 1.25rem;
+    }
+
+    .form-group:last-child { margin-bottom: 0; }
+
+    label {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-weight: 600;
+      font-size: 0.95rem;
+      color: var(--text);
+      margin-bottom: 0.5rem;
+      cursor: pointer;
+    }
+
+    label span.req {
+      color: var(--danger);
+      font-weight: 700;
+    }
+
+    input, textarea, select {
+      width: 100%;
+      background: #0b1120;
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 0.75rem 1rem;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 0.95rem;
+      transition: var(--transition);
+    }
+
+    input:focus, textarea:focus, select:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.15);
+    }
+
+    input::placeholder, textarea::placeholder { color: var(--text-muted); }
+
+    textarea { min-height: 120px; resize: vertical; }
+
+    .field-hidden { display: none !important; }
+
+    /* Anonymous checkbox row */
+    .anon-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.75rem;
+      margin-bottom: 1.5rem;
+      padding: 1rem;
+      background: #0b1120;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+    }
+
+    .anon-row input[type="checkbox"] {
+      width: auto;
+      margin-top: 0.15rem;
+      flex-shrink: 0;
+      accent-color: var(--accent);
+    }
+
+    .anon-row label {
+      margin-bottom: 0;
+      font-size: 1rem;
+    }
+
+    /* File upload */
+    .drop-zone {
+      border: 2px dashed var(--border);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      text-align: center;
+      cursor: pointer;
+      transition: var(--transition);
+      margin-bottom: 1rem;
+    }
+
+    .drop-zone:hover, .drop-zone:focus-within {
+      border-color: var(--accent);
+      background: rgba(34, 197, 94, 0.05);
+    }
+
+    .drop-zone input { display: none; }
+
+    .drop-zone p { color: var(--text-muted); font-size: 0.95rem; margin-bottom: 0.5rem; }
+
+    .drop-zone small { color: var(--text-muted); font-size: 0.8rem; }
+
+    .file-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+    }
+
+    .file-item {
+      position: relative;
+      background: #0b1120;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 0.75rem;
+    }
+
+    .file-thumb {
+      width: 100%;
+      aspect-ratio: 1;
+      background: var(--surface-hover);
+      border-radius: 6px;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      position: relative;
+      margin-bottom: 0.5rem;
+    }
+
+    .file-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+    .file-thumb video { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+    .file-icon {
+      font-size: 1.75rem;
+      opacity: 0.7;
+    }
+
+    .file-name {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      text-align: center;
+      line-height: 1.2;
+      overflow: hidden;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      line-clamp: 2;
+      -webkit-box-orient: vertical;
+    }
+
+    .file-remove {
+      position: absolute;
+      top: 4px;
+      right: 4px;
+      background: var(--danger);
+      color: #fff;
+      border: none;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      font-size: 0.75rem;
+      font-weight: 800;
+      line-height: 1;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      transition: var(--transition);
+    }
+
+    .file-remove:hover { background: var(--danger-hover); transform: scale(1.1); }
+
+    .file-type-badge {
+      position: absolute;
+      bottom: 4px;
+      left: 4px;
+      font-size: 0.55rem;
+      padding: 2px 6px;
+      border-radius: 4px;
+      background: rgba(0,0,0,0.6);
+      color: #fff;
+      pointer-events: none;
+    }
+
+    .upload-hint {
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      margin-top: 0.25rem;
+    }
+
+    /* Location */
+    .loc-row {
+      display: flex;
+      gap: 0.75rem;
+      margin-bottom: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .loc-btn {
+      flex: 1;
+      min-width: 150px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 0.75rem 1rem;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: var(--transition);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+    }
+
+    .loc-btn:hover { border-color: var(--accent); background: rgba(34,197,94,0.08); }
+
+    .loc-btn:disabled { opacity: 0.6; cursor: not-allowed; }
+
+    .loc-btn.loading { position: relative; color: transparent; }
+
+    .loc-btn.loading::after {
+      content: '';
+      position: absolute;
+      width: 16px; height: 16px;
+      border: 2px solid var(--text-muted);
+      border-top-color: var(--accent);
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+    }
+
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .loc-display {
+      margin-top: 0.75rem;
+      padding: 0.75rem 1rem;
+      background: #0b1120;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      display: none;
+    }
+
+    .loc-display.show { display: block; }
+
+    .loc-display .addr { color: var(--text); font-weight: 600; margin-top: 0.25rem; }
+
+    .loc-error { color: var(--danger); font-size: 0.85rem; margin-top: 0.5rem; display: none; }
+
+    /* Submit */
+    .submit-btn {
+      width: 100%;
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      padding: 1rem;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: var(--transition);
+      margin-top: 0.5rem;
+    }
+
+    .submit-btn:hover { background: var(--accent-hover); transform: translateY(-1px); }
+
+    .submit-btn:active { transform: translateY(0); }
+
+    .submit-btn:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
+
+    .submit-btn.loading { position: relative; color: transparent; }
+
+    .submit-btn.loading::after {
+      content: '';
+      position: absolute;
+      width: 18px; height: 18px;
+      border: 2px solid rgba(255,255,255,0.4);
+      border-top-color: #fff;
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+      left: 50%; top: 50%; transform: translate(-50%, -50%);
+    }
+
+    /* Messages */
+    .msg {
+      padding: 1rem;
+      border-radius: 8px;
+      margin-bottom: 1rem;
+      font-size: 0.95rem;
+      display: none;
+      animation: slideDown 0.35s ease;
+    }
+
+    .msg.show { display: block; }
+
+    .msg-success { background: rgba(34,197,94,0.12); border: 1px solid var(--accent); color: #86efac; }
+
+    .msg-error { background: rgba(239,68,68,0.12); border: 1px solid var(--danger); color: #fca5a5; }
+
+    .msg-info { background: rgba(59,130,246,0.12); border: 1px solid #3b82f6; color: #93c5fd; }
+
+    @keyframes slideDown {
+      from { opacity: 0; transform: translateY(-10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .help { color: var(--text-muted); font-size: 0.85rem; margin-top: 0.35rem; }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 2rem 1.5rem;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+    }
+
+    footer a { color: var(--accent); text-decoration: none; }
+
+    /* Responsive */
+    @media (max-width: 640px) {
+      .header-inner { padding: 0.75rem 1rem; gap: 0.75rem; }
+      .loc-row { flex-direction: column; }
+      .loc-btn { min-width: auto; width: 100%; }
+      .section-title { font-size: 1.5rem; }
+      form { padding: 1.5rem 1rem; }
+      main { padding: 2rem 1rem 3rem; }
+      .drop-zone { padding: 1.25rem; }
+      .file-grid { grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 0.5rem; }
+      .lang-toggle { padding: 0.45rem 0.8rem; font-size: 0.85rem; }
+    }
+
+    @media (min-width: 641px) and (max-width: 1024px) {
+      main { padding: 2.5rem 1.5rem 4rem; }
+      .file-grid { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
+    }
+
+    @media (min-width: 1025px) {
+      main { padding: 3rem 1.5rem 5rem; }
+    }
+
+    /* Reduce file preview size slightly on small screens so it never overflows */
+    @media (max-width: 400px) {
+      .file-item { padding: 0.5rem; }
+      .file-name { font-size: 0.65rem; }
+      .section-title { font-size: 1.4rem; }
+    }
+
+    /* Focus visible for keyboard users */
+    button:focus-visible, input:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="header-inner reveal">
+      <a href="index.html" class="logo">
+        <div class="mark">ID</div>
+        <span>IDTL Report</span>
+      </a>
+      <nav>
+        <a href="index.html">Home</a>
+      </nav>
+      <button class="lang-toggle" id="langToggle" aria-pressed="false">English</button>
+    </div>
+  </header>
+
+  <main>
+    <div class="reveal">
+      <span class="badge-lang">Reporting Form</span>
+      <h1 class="section-title" id="pageTitle">Report an Incident</h1>
+      <p class="section-sub" id="pageSub">Share photo/video, location, and details to help us respond.</p>
+    </div>
+
+    <!-- Status messages -->
+    <div id="msgSuccess" class="msg msg-success" role="alert" aria-live="polite">
+      <strong>Submitted successfully.</strong> Thank you for your report.
+    </div>
+    <div id="msgError" class="msg msg-error" role="alert" aria-live="assertive"></div>
+    <div id="msgInfo" class="msg msg-info"></div>
+
+    <form id="reportForm" novalidate>
+      <div class="form-group reveal">
+        <label for="anonymous">
+          <input type="checkbox" id="anonymous" />
+          <strong>I want to submit this report anonymously.</strong>
+        </label>
+        <p class="help">When checked, your name and contact fields are hidden and not submitted.</p>
+      </div>
+
+      <div id="identityFields" class="form-group reveal">
+        <label for="name">Full Name <span class="req">(optional)</span></label>
+        <input type="text" id="name" placeholder="Your name" maxlength="100" />
+      </div>
+
+      <div id="contactFields" class="form-group reveal">
+        <label for="contact">Contact Information <span class="req">(optional)</span></label>
+        <input type="text" id="contact" placeholder="Email or phone" maxlength="150" />
+      </div>
+
+      <div class="form-group reveal">
+        <label for="media">Photo / Video Upload</label>
+        <div class="drop-zone" tabindex="0" role="button" aria-label="Upload media">
+          <input type="file" id="mediaInput" accept="image/*,video/*" multiple aria-hidden="true" />
+          <p>Choose photos or videos</p>
+          <small>Images &amp; video only. Max 10 MB per file.</small>
+        </div>
+        <div class="file-grid" id="fileGrid"></div>
+        <p class="upload-hint" id="uploadHint">No files selected.</p>
+      </div>
+
+      <div class="form-group reveal">
+        <label for="location">Current Location</label>
+        <div class="loc-row">
+          <button type="button" id="locBtn" class="loc-btn" aria-label="Get current location">
+            <span>📍</span> Get My Current Location
+          </button>
+          <button type="button" id="locRetry" class="loc-btn" style="display:none;" aria-label="Retry location">
+            <span>🔄</span> Retry
+          </button>
+        </div>
+        <div id="locDisplay" class="loc-display" aria-live="polite">
+          <span id="locCoords">—</span>
+          <div id="locAddr" class="addr"></div>
+        </div>
+        <div id="locError" class="loc-error"></div>
+        <p class="help">Location is optional. Denying permission will not block submission.</p>
+      </div>
+
+      <div class="form-group reveal">
+        <label for="description">Incident Description</label>
+        <textarea id="description" placeholder="Describe what is happening in the photo/video (optional)."></textarea>
+        <p class="help">Optional. No formal diagnosis or technical explanation needed.</p>
+      </div>
+
+      <div class="form-group reveal">
+        <button type="submit" id="submitBtn" class="submit-btn">
+          Submit Report
+        </button>
+      </div>
+    </form>
+  </main>
+
+  <footer class="reveal">
+    &copy; <span id="year"></span> IDTL Team &nbsp;|&nbsp; <a href="index.html">Back to Home</a>
+  </footer>
+
+  <script>
+    /* ---------- Language toggle (preserve index.html behaviour) ---------- */
+    const langToggle = document.getElementById('langToggle');
+    const kannadaStrings = {
+      'Report an Incident': 'ಘಟನೆಯನ್ನು ವರದಿ ಮಾಡಿ',
+      'Share photo/video, location, and details to help us respond.': 'ಛಾಯಾಚಿತ್ರ/ವೀಡಿಯೊ, ಸ್ಥಳ ಮತ್ತು ವಿವರಗಳನ್ನು ಹಂಚಿದு ನಮಗೆ ಪ್ರતಿಕ್ರعينيات கூறಲು ಸಹಾಯ ಮಾಡಿ.',
+      'I want to submit this report anonymously.': 'ನಾನು ಈ ವರದಿಯನ್ನು ಬೆನಾಮியாக ಸಲ್ಲಿಸಲು ಬಯಸುತ್ತೇನೆ.',
+      'When checked, your name and contact fields are hidden and not submitted.': 'ಆಯ್ಕೆಮಾಡಿದಾಗ பெயರೆ ಮತ್ತು ಸಂಪರ್ಕಖಾಲಿ ಇರುತ್ತದೆ'
+    };
+    const englishStrings = {
+      'Report an Incident': 'Report an Incident',
+      'Share photo/video, location, and details to help us respond.': 'Share photo/video, location, and details to help us respond.',
+      'I want to submit this report anonymously.': 'I want to submit this report anonymously.',
+      'When checked, your name and contact fields are hidden and not submitted.': 'When checked, your name and contact fields are hidden and not submitted.'
+    };
+    let isKannada = false;
+
+    function setLanguage(kannada) {
+      isKannada = kannada;
+      const map = kannada ? kannadaStrings : englishStrings;
+      langToggle.textContent = kannada ? 'ಕನ್ನಡ' : 'English';
+      langToggle.setAttribute('aria-pressed', kannada);
+
+      // Crossfade title/subtitle
+      const title = document.getElementById('pageTitle');
+      const sub = document.getElementById('pageSub');
+      [title, sub].forEach(el => {
+        el.style.opacity = '0';
+        setTimeout(() => {
+          el.textContent = map[el.textContent.trim()] || el.textContent;
+          el.style.opacity = '1';
+        }, 150);
+      });
+
+      // Button labels
+      const locBtn = document.getElementById('locBtn');
+      const retryBtn = document.getElementById('locRetry');
+      const submitBtn = document.getElementById('submitBtn');
+      const mediaHint = document.getElementById('uploadHint');
+
+      if (kannada) {
+        locBtn.querySelector('span').textContent = '📍';
+        locBtn.appendChild(document.createTextNode(' ಇನ್ನು ಸ್ಥಳ ಪಡೆಯಿರಿ'));
+        retryBtn.textContent = '🔄 ಮತ್ತೊಮ್ಮೆ ಪ್ರಯತ್ನಿಸಿ';
+        submitBtn.textContent = 'ವರದಿ ಸಲ್ಲಿಸಿ';
+      } else {
+        locBtn.innerHTML = '<span>📍</span> Get My Current Location';
+        retryBtn.innerHTML = '<span>🔄</span> Retry';
+        submitBtn.textContent = 'Submit Report';
+      }
+      mediaHint.textContent = kannada ? 'ಏToogleKlele ಆಯ್ಕೆ ಮಾಡಲಾಗಿಲ್ಲ.' : 'No files selected.';
+    }
+
+    langToggle.addEventListener('click', () => setLanguage(!isKannada));
+
+    /* ---------- Anonymous field toggle ---------- */
+    const anonymousCb = document.getElementById('anonymous');
+    const identityFields = document.getElementById('identityFields');
+    const contactFields = document.getElementById('contactFields');
+
+    function toggleIdentity() {
+      const hidden = anonymousCb.checked;
+      identityFields.classList.toggle('field-hidden', hidden);
+      contactFields.classList.toggle('field-hidden', hidden);
+      const inputs = identityFields.querySelectorAll('input, textarea, select');
+      const cinputs = contactFields.querySelectorAll('input, textarea, select');
+      inputs.forEach(i => { i.required = false; i.tabIndex = hidden ? -1 : 0; });
+      cinputs.forEach(i => { i.required = false; i.tabIndex = hidden ? -1 : 0; });
+    }
+
+    anonymousCb.addEventListener('change', toggleIdentity);
+    toggleIdentity(); // initial
+
+    /* ---------- File upload with preview ---------- */
+    const mediaInput = document.getElementById('mediaInput');
+    const dropZone = document.querySelector('.drop-zone');
+    const fileGrid = document.getElementById('fileGrid');
+    const uploadHint = document.getElementById('uploadHint');
+    const MAX_FILE_SIZE = 10 * 1024 * 1024; // 10 MB
+    let files = []; // array of {file, url, id}
+
+    dropZone.addEventListener('click', () => mediaInput.click());
+    dropZone.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') mediaInput.click(); });
+
+    mediaInput.addEventListener('change', (e) => addFiles(Array.from(e.target.files)));
+
+    function addFiles(fileList) {
+      for (const f of fileList) {
+        if (!f.type.startsWith('image/') && !f.type.startsWith('video/')) {
+          showError('Only image and video files are allowed.');
+          continue;
+        }
+        if (f.size > MAX_FILE_SIZE) {
+          showError(`${f.name} exceeds 10 MB limit.`);
+          continue;
+        }
+        const id = crypto.randomUUID();
+        const url = URL.createObjectURL(f);
+        files.push({ id, file: f, url });
+      }
+      renderFiles();
+      mediaInput.value = ''; // reset to allow re-select same file
+    }
+
+    function removeFile(id) {
+      const idx = files.findIndex(x => x.id === id);
+      if (idx === -1) return;
+      URL.revokeObjectURL(files[idx].url);
+      files.splice(idx, 1);
+      renderFiles();
+    }
+
+    function renderFiles() {
+      fileGrid.innerHTML = '';
+      if (files.length === 0) {
+        uploadHint.textContent = isKannada ? 'ಏ’slele ಆಯ್ಕೆ ಮಾಡಲಾಗಿಲ್ಲ.' : 'No files selected.';
+        return;
+      }
+      uploadHint.textContent = `${files.length} file${files.length > 1 ? 's' : ''} selected.`;
+      files.forEach(({ id, file, url }) => {
+        const div = document.createElement('div');
+        div.className = 'file-item';
+        const isImage = file.type.startsWith('image/');
+        const isVideo = file.type.startsWith('video/');
+
+        let mediaEl;
+        if (isImage) {
+          mediaEl = document.createElement('img');
+          mediaEl.src = url;
+          mediaEl.alt = file.name;
+        } else if (isVideo) {
+          mediaEl = document.createElement('video');
+          mediaEl.src = url;
+          mediaEl.muted = true;
+          mediaEl.playsInline = true;
+        }
+        mediaEl.className = isImage || isVideo ? '' : '';
+        if (mediaEl) mediaEl.style.width = '100%';
+        if (mediaEl) mediaEl.style.height = '100%';
+        if (mediaEl) mediaEl.style.objectFit = 'cover';
+        if (mediaEl) mediaEl.style.display = 'block';
+
+        const thumb = document.createElement('div');
+        thumb.className = 'file-thumb';
+        if (mediaEl) thumb.appendChild(mediaEl);
+        else {
+          const icon = document.createElement('div');
+          icon.className = 'file-icon';
+          icon.textContent = isVideo ? '🎬' : '🖼️';
+          thumb.appendChild(icon);
+        }
+        const badge = document.createElement('span');
+        badge.className = 'file-type-badge';
+        badge.textContent = isVideo ? 'VIDEO' : 'IMAGE';
+        thumb.appendChild(badge);
+
+        const name = document.createElement('div');
+        name.className = 'file-name';
+        name.textContent = file.name + ' (' + (file.size / 1024 / 1024).toFixed(1) + ' MB)';
+
+        const rm = document.createElement('button');
+        rm.className = 'file-remove';
+        rm.title = 'Remove';
+        rm.textContent = '×';
+        rm.addEventListener('click', () => removeFile(id));
+
+        div.appendChild(thumb);
+        div.appendChild(name);
+        div.appendChild(rm);
+        fileGrid.appendChild(div);
+      });
+    }
+
+    /* ---------- Geolocation ---------- */
+    const locBtn = document.getElementById('locBtn');
+    const locRetry = document.getElementById('locRetry');
+    const locDisplay = document.getElementById('locDisplay');
+    const locCoords = document.getElementById('locCoords');
+    const locAddr = document.getElementById('locAddr');
+    const locError = document.getElementById('locError');
+    let watchId = null;
+
+    function setLocLoading(loading) {
+      locBtn.disabled = loading;
+      locRetry.disabled = loading;
+      if (loading) {
+        locBtn.classList.add('loading');
+        locRetry.classList.add('loading');
+        locDisplay.classList.remove('show');
+        locError.style.display = 'none';
+      } else {
+        locBtn.classList.remove('loading');
+        locRetry.classList.remove('loading');
+      }
+    }
+
+    function showLocError(msg) {
+      locError.textContent = msg;
+      locError.style.display = 'block';
+    }
+
+    function showLocation(coords, address) {
+      locCoords.textContent = `Lat: ${coords.latitude.toFixed(6)}, Lng: ${coords.longitude.toFixed(6)}`;
+      locAddr.textContent = address || 'Address unavailable';
+      locDisplay.classList.add('show');
+      locError.style.display = 'none';
+      locRetry.style.display = 'none';
+      locBtn.style.display = 'none';
+    }
+
+    function reverseGeocode(lat, lng) {
+      // Placeholder: integrate a real reverse-geocoding service if desired.
+      // Returning null keeps the UI functional without an external key.
+      return null;
+    }
+
+    function getLocation() {
+      if (!navigator.geolocation) {
+        showLocError('Geolocation is not supported by your browser.');
+        locRetry.style.display = 'inline-flex';
+        setLocLoading(false);
+        return;
+      }
+      setLocLoading(true);
+      navigator.geolocation.getCurrentPosition(
+        (pos) => {
+          const { latitude, longitude } = pos.coords;
+          reverseGeocode(latitude, longitude).then((addr) => {
+            showLocation({ latitude, longitude }, addr);
+            setLocLoading(false);
+          }).catch(() => {
+            showLocation({ latitude, longitude }, null);
+            setLocLoading(false);
+          });
+        },
+        (err) => {
+          let msg = 'Unable to retrieve location.';
+          if (err.code === err.PERMISSION_DENIED) msg = 'Location permission denied.';
+          else if (err.code === err.POSITION_UNAVAILABLE) msg = 'Location information is unavailable.';
+          else if (err.code === err.TIMEOUT) msg = 'Location request timed out.';
+          showLocError(msg);
+          locRetry.style.display = 'inline-flex';
+          locBtn.style.display = 'none';
+          setLocLoading(false);
+        },
+        { enableHighAccuracy: true, timeout: 10000, maximumAge: 0 }
+      );
+    }
+
+    function retryLocation() {
+      locRetry.style.display = 'none';
+      locBtn.style.display = 'inline-flex';
+      getLocation();
+    }
+
+    locBtn.addEventListener('click', getLocation);
+    locRetry.addEventListener('click', retryLocation);
+
+    /* ========================================================================
+       GOOGLE FORM CONNECTION — ADD YOUR VALUES HERE
+       ========================================================================
+       
+       STEP 1: Create your Google Form
+       - Go to https://forms.google.com and create a new form.
+       - Add questions matching these fields (any order):
+           submission_id, datetime, anonymous, name, contact, description,
+           latitude, longitude, address, media_url, status
+       - For file uploads, add a "File upload" question in Google Forms.
+       
+       STEP 2: Get the formResponse endpoint URL
+       - Click the Send button (top right) → choose the link icon (🔗).
+       - Copy the link. It looks like:
+           https://docs.google.com/forms/d/e/1ABCxyz.../viewform
+       - Convert "/viewform" → "/formResponse":
+           https://docs.google.com/forms/d/e/1ABCxyz.../formResponse
+       - Paste that full URL below in place of SUBMISSION_ENDPOINT.
+       
+       STEP 3: Get the "entry.XXXXXXXX" IDs (field names)
+       - Open your form's live URL in a browser.
+       - Right-click → View Page Source (Ctrl+U).
+       - Search for "entry." — each question has an ID like entry.123456789.
+       - Map each form field to its entry ID below in serializeForm().
+       
+       STEP 4: Enable CORS / submission mode
+       - Google Forms does NOT accept standard fetch POST from a different origin
+         without mode: 'no-cors' (which means you can't read the response).
+       - The commented fetch below uses mode: 'no-cors' so it will fire the
+         request but won't confirm success server-side.
+       
+       STEP 5: File uploads to Google Forms
+       - Google Forms file-upload fields require a Google account sign-in and
+         are tricky to call via raw fetch. The easiest reliable path:
+           (a) Use the formResponse endpoint for text fields, and
+           (b) Tell users to upload media separately, OR
+           (c) Switch to Google Apps Script + Google Drive (more work but works).
+       ======================================================================== */
+
+    // TODO: Replace with your real Google Forms formResponse URL
+    const SUBMISSION_ENDPOINT = 'https://docs.google.com/forms/d/e/YOUR_FORM_ID/formResponse';
+
+    const reportForm = document.getElementById('reportForm');
+    const submitBtn = document.getElementById('submitBtn');
+    const msgSuccess = document.getElementById('msgSuccess');
+    const msgError = document.getElementById('msgError');
+    const msgInfo = document.getElementById('msgInfo');
+
+    let isSubmitting = false;
+
+    function hideMessages() {
+      msgSuccess.classList.remove('show');
+      msgError.classList.remove('show');
+      msgInfo.classList.remove('show');
+    }
+
+    function showError(msg) {
+      hideMessages();
+      msgError.textContent = msg;
+      msgError.classList.add('show');
+    }
+
+    function serializeForm() {
+      const fd = new FormData();
+      fd.append('submission_id', crypto.randomUUID());
+      fd.append('datetime', new Date().toISOString());
+      fd.append('anonymous', anonymousCb.checked ? 'yes' : 'no');
+      fd.append('name', anonymousCb.checked ? '' : (document.getElementById('name').value || ''));
+      fd.append('contact', anonymousCb.checked ? '' : (document.getElementById('contact').value || ''));
+      fd.append('description', document.getElementById('description').value || '');
+      fd.append('latitude', locCoords.textContent.includes('Lat:') ? locCoords.textContent.match(/Lat: ([^,]+)/)[1] : '');
+      fd.append('longitude', locCoords.textContent.includes('Lng:') ? locCoords.textContent.match(/Lng: ([^}]+)/)[1] : '');
+      fd.append('address', locAddr.textContent || '');
+      fd.append('media_url', ''); // populated after media upload
+      fd.append('status', 'submitted');
+
+      // Attach files (placeholder: send as FormData fields)
+      files.forEach((f, i) => {
+        fd.append(`media_${i}`, f.file, f.file.name);
+      });
+      return fd;
+    }
+
+    reportForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (isSubmitting) return;
+      hideMessages();
+
+      // Basic validation
+      if (files.length === 0) {
+        showError('Please attach at least one photo or video before submitting.');
+        return;
+      }
+
+      isSubmitting = true;
+      submitBtn.disabled = true;
+      submitBtn.classList.add('loading');
+
+      const payload = serializeForm();
+
+      try {
+        // ------------------------------------------------------------------
+        // CONNECT YOUR GOOGLE FORM HERE — uncomment and edit the fetch below:
+        // ------------------------------------------------------------------
+        /*
+        const res = await fetch(SUBMISSION_ENDPOINT, {
+          method: 'POST',
+          body: payload,
+          mode: 'no-cors'   // required for Google Forms (cross-origin)
+        });
+        // With mode: 'no-cors' you cannot read res.ok — treat as sent.
+        */
+
+        // Simulated network delay for demo purposes (REMOVE when connecting real endpoint):
+        await new Promise((r) => setTimeout(r, 1200));
+
+        // Mark success
+        msgSuccess.classList.add('show');
+        msgInfo.textContent = 'Note: This is a frontend placeholder. Add your Google Forms endpoint URL and entry IDs above to persist data.';
+        msgInfo.classList.add('show');
+
+        // Prevent duplicate submission on refresh
+        sessionStorage.setItem('idtl_submitted', '1');
+        reportForm.reset();
+        files = [];
+        renderFiles();
+        locDisplay.classList.remove('show');
+        locCoords.textContent = '—';
+        locAddr.textContent = '';
+        locBtn.style.display = 'inline-flex';
+        locRetry.style.display = 'none';
+      } catch (err) {
+        showError(err.message || 'Submission failed. Please try again.');
+      } finally {
+        isSubmitting = false;
+        submitBtn.disabled = false;
+        submitBtn.classList.remove('loading');
+      }
+    });
+
+    /* ---------- Scroll reveal ---------- */
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('revealed');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
+
+    /* ---------- Init ---------- */
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Respect reduced motion for animations
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      document.querySelectorAll('.reveal').forEach(el => el.classList.add('revealed'));
+    }
+  </script>
+</body>
+</html>
