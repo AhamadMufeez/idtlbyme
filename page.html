@@ -836,10 +836,17 @@
       locBtn.style.display = 'none';
     }
 
-    function reverseGeocode(lat, lng) {
-      // Placeholder: integrate a real reverse-geocoding service if desired.
-      // Returning null keeps the UI functional without an external key.
-      return null;
+    async function reverseGeocode(lat, lng) {
+      try {
+        const res = await fetch(
+          `https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${lat}&lon=${lng}`
+        );
+        if (!res.ok) return null;
+        const data = await res.json();
+        return data.display_name || null;
+      } catch (e) {
+        return null;
+      }
     }
 
     function getLocation() {
